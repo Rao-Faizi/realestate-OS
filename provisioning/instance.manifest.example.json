@@ -1,0 +1,41 @@
+{
+  "$schema": "./instance.manifest.schema.json",
+  "instance_id": "acme-realty",
+  "tenant": {
+    "tenant_id": "acme",
+    "company_name": "Acme Realty",
+    "timezone": "America/Chicago",
+    "currency": "USD",
+    "theme_primary": "#4F46E5",
+    "theme_secondary": "#0F172A",
+    "whatsapp_phone_id": "YOUR_WHATSAPP_PHONE_NUMBER_ID"
+  },
+  "firebase": {
+    "project_id": "acme-realty-os",
+    "api_key": "YOUR_FIREBASE_WEB_API_KEY",
+    "auth_domain": "acme-realty-os.firebaseapp.com",
+    "service_account_key_path": "./instances/acme-realty/serviceAccountKey.json"
+  },
+  "domains": {
+    "frontend": "https://crm.acmerealty.com",
+    "backend": "https://api.acmerealty.com"
+  },
+  "meta": {
+    "graph_api_token": "YOUR_META_GRAPH_API_TOKEN",
+    "app_secret": "YOUR_META_APP_SECRET",
+    "webhook_verify_token": "YOUR_WEBHOOK_VERIFY_TOKEN"
+  },
+  "secrets": {
+    "gemini_api_key": "YOUR_GEMINI_API_KEY",
+    "control_plane_api_secret": "GENERATE_A_STRONG_RANDOM_SECRET",
+    "cron_secret": "GENERATE_A_STRONG_RANDOM_SECRET"
+  },
+  "admin": {
+    "email": "admin@acmerealty.com",
+    "role": "Admin"
+  },
+  "control_plane": {
+    "billing_status": "trial",
+    "provisioning_state": "pending"
+  }
+}

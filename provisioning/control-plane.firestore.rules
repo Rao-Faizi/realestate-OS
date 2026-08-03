@@ -1,0 +1,22 @@
+rules_version = '2';
+
+// Control Plane Firestore rules (FTLD Ticket 16.3.3).
+// Deploy to the platform owner's dedicated Control Plane Firebase
+// project — NEVER to a tenant instance project.
+//
+// The `instances` collection stores billing/provisioning metadata
+// only. No tenant service account keys or operational credentials
+// belong in this project.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /instances/{instanceId} {
+      // Only the Control Plane Admin SDK (provisioning scripts) may
+      // write. No browser client has an account in this project.
+      allow read, write: if false;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

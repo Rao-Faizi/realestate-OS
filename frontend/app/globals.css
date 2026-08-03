@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+/*
+ * RealEstate-OS design tokens (FeSD Section 1).
+ * The primary/secondary brand values are DEFAULT FALLBACKS ONLY —
+ * Ticket 8 overrides them at runtime from the tenant's Firestore
+ * configuration (white-label color injection). Semantic and neutral
+ * tokens are fixed across tenants.
+ */
+
+:root {
+  /* Tenant-injectable brand (defaults: FeSD 1.1) */
+  --color-primary: #4f46e5;
+  --color-secondary: #0f172a;
+  --color-accent: #f59e0b;
+
+  /* Neutral surfaces — light */
+  --background: #f9fafb;
+  --surface: #ffffff;
+  --border: #e5e7eb;
+  --text-high: #111827;
+  --text-medium: #4b5563;
+  --text-disabled: #9ca3af;
+
+  /* Semantic — light */
+  --success-bg: #dcfce7;
+  --success-text: #166534;
+  --warning-bg: #fef9c3;
+  --warning-text: #854d0e;
+  --error-bg: #fee2e2;
+  --error-text: #991b1b;
+  --info-bg: #dbeafe;
+  --info-text: #1e40af;
+}
+
+.dark {
+  --color-primary: #6366f1;
+  --color-secondary: #f8fafc;
+  --color-accent: #fcd34d;
+
+  --background: #030712;
+  --surface: #111827;
+  --border: #374151;
+  --text-high: #f9fafb;
+  --text-medium: #9ca3af;
+  --text-disabled: #4b5563;
+
+  --success-bg: #052e16;
+  --success-text: #4ade80;
+  --warning-bg: #422006;
+  --warning-text: #facc15;
+  --error-bg: #450a0a;
+  --error-text: #f87171;
+  --info-bg: #172554;
+  --info-text: #60a5fa;
+}
+
+@theme inline {
+  --color-primary: var(--color-primary);
+  --color-secondary: var(--color-secondary);
+  --color-accent: var(--color-accent);
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-border-token: var(--border);
+  --color-text-high: var(--text-high);
+  --color-text-medium: var(--text-medium);
+  --color-text-disabled: var(--text-disabled);
+  --color-success-bg: var(--success-bg);
+  --color-success-text: var(--success-text);
+  --color-warning-bg: var(--warning-bg);
+  --color-warning-text: var(--warning-text);
+  --color-error-bg: var(--error-bg);
+  --color-error-text: var(--error-text);
+  --color-info-bg: var(--info-bg);
+  --color-info-text: var(--info-text);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+}
+
+body {
+  background: var(--background);
+  color: var(--text-high);
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes loginGradientPan {
+  0%,
+  100% {
+    transform: scale(1) translate(0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate(-1.5%, -1%);
+  }
+}
+
+@keyframes loginGlowPulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.65s ease-out both;
+}
+
+.animate-login-gradient {
+  animation: loginGradientPan 22s ease-in-out infinite;
+}
+
+.animate-login-glow {
+  animation: loginGlowPulse 8s ease-in-out infinite;
+}
+
+/* Premium thin scrollbars — theme-matched purple glow */
+.scrollbar-premium {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(168, 85, 247, 0.25) transparent;
+}
+
+.dark .scrollbar-premium {
+  scrollbar-color: rgba(168, 85, 247, 0.2) transparent;
+}
+
+.scrollbar-premium::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar-premium::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-premium::-webkit-scrollbar-thumb {
+  background: rgba(168, 85, 247, 0.2);
+  border-radius: 9999px;
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+  transition: background-color 0.2s ease;
+}
+
+.scrollbar-premium::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 85, 247, 0.4);
+}
+
+/* Horizontal table scroll — ultra-thin purple thumb */
+.scrollbar-ledger {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(168, 85, 247, 0.25) rgba(241, 245, 249, 0.8);
+}
+
+.dark .scrollbar-ledger {
+  scrollbar-color: rgba(168, 85, 247, 0.2) rgba(2, 6, 23, 0.2);
+}
+
+.scrollbar-ledger::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.scrollbar-ledger::-webkit-scrollbar-track {
+  background: rgba(241, 245, 249, 0.8);
+  border-radius: 9999px;
+}
+
+.dark .scrollbar-ledger::-webkit-scrollbar-track {
+  background: rgba(2, 6, 23, 0.2);
+}
+
+.scrollbar-ledger::-webkit-scrollbar-thumb {
+  background: rgba(168, 85, 247, 0.2);
+  border-radius: 9999px;
+  transition: background-color 0.15s ease;
+}
+
+.scrollbar-ledger::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 85, 247, 0.4);
+}
